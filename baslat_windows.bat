@@ -22,5 +22,5 @@ exit /b 1
 :hazir
 echo Hazir: %ADRES%
 start "" %ADRES%
-echo Kapatmak icin durdur_windows.bat dosyasina cift tiklayin.
+echo Kapatmak icin: Docker Desktop'ta urun-muadil satirindaki durdur dugmesine basin ya da docker compose down yazin.
 pause

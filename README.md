@@ -30,7 +30,7 @@ Kampanya ve şirket bilgileri önce taslak olarak girilir. Bir yönetici kaynağ
 
 İlk açılışta Docker gerekli dosyaları indirdiği için 3-5 dakika sürebilir. Sonraki açılışlar hızlıdır. Veritabanı ilk açılışta `veri/` klasöründeki CSV dosyalarından otomatik kurulur.
 
-**Durdurmak:** `durdur_mac.sh` / `durdur_windows.bat` ya da `docker compose down`. Veritabanı silinmez.
+**Durdurmak:** Docker Desktop'ta `urun-muadil` satırındaki durdur düğmesine basın ya da proje klasöründe `docker compose down` yazın. Veritabanı silinmez.
 
 **Sıfırdan kurmak:** `docker compose down -v` ve ardından yeniden başlatın. Veritabanı CSV dosyalarından yeniden oluşturulur.
 

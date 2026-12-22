@@ -20,7 +20,7 @@ for i in $(seq 1 90); do
   if curl -fs "$ADRES/api/ozet" >/dev/null 2>&1; then
     echo "Hazır: $ADRES"
     open "$ADRES"
-    echo "Kapatmak için: bash durdur_mac.sh"
+    echo "Kapatmak için: Docker Desktop'ta urun-muadil satırındaki durdur düğmesine basın ya da docker compose down yazın."
     exit 0
   fi
   sleep 2
