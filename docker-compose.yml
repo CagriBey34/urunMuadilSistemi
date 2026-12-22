@@ -1,0 +1,63 @@
+# Ürün Muadil Sistemi: MySQL + FastAPI + React
+# Başlatmak için: docker compose up --build   →   http://localhost:8642
+name: urun-muadil
+
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: muadil
+      MYSQL_USER: muadil
+      MYSQL_PASSWORD: muadil
+      MYSQL_ROOT_PASSWORD: muadil-root
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+    volumes:
+      - mysql_veri:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-umuadil", "-pmuadil"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+
+  backend:
+    build: ./backend
+    environment:
+      DB_HOST: db
+      DB_NAME: muadil
+      OTURUM_ANAHTARI: urun-muadil-demo-anahtari
+    volumes:
+      - ./veri:/app/veri
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/ozet')"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "${SITE_PORTU:-8642}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # Testler: docker compose run --rm test
+  test:
+    build: ./backend
+    profiles: ["test"]
+    environment:
+      DB_HOST: db
+      DB_NAME: muadil_test
+    volumes:
+      - ./veri:/app/veri:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python", "-m", "pytest", "-v", "tests"]
+
+volumes:
+  mysql_veri:

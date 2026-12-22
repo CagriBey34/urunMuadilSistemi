@@ -1,12 +1,12 @@
-marka|sirket|iliski_turu|aciklama|kaynak|kontrol_tarihi
-Nike|NIKE, Inc.|Ana şirket|Marka doğrudan şirkete ait|https://s1.q4cdn.com/806093406/files/doc_financials/2026/ar/Nike-Inc-2026-10K.pdf|2026-12-22
-Adidas|adidas AG|Ana şirket|Marka doğrudan şirkete ait|https://www.apparelsearch.com/names/a/adidas/adidas_group.htm|2026-12-22
-Puma|PUMA SE|Ana şirket|Bağımsız yönetilen halka açık şirket|https://fashionunited.com/news/business/anta-sports-completes-puma-acquisition-and-becomes-largest-shareholder/2026100775077|2026-12-22
-Puma|Anta Sports|Büyük ortak|%29,06 pay sahibi, ana şirket değil|https://fashionunited.com/news/business/anta-sports-completes-puma-acquisition-and-becomes-largest-shareholder/2026100775077|2026-12-22
-Reebok|Authentic Brands Group|Ana şirket|adidas'tan devir 1 Mart 2022'de tamamlandı|https://www.textileworld.com/textile-world/knitting-apparel/2022/03/authentic-brands-group-finalizes-the-acquisition-of-reebok/|2026-12-22
-Lee|Authentic Brands Group|Ana şirket|Kontoor Brands'ten devir 3 Kasım 2026'da duyuruldu|https://www.textileworld.com/textile-world/knitting-apparel/2026/11/kontoor-brands-completes-the-sale-of-the-lee-business-to-authentic-brands-group/|2026-12-22
-Wrangler|Kontoor Brands|Ana şirket|Lee satıldıktan sonra da Kontoor'da kaldı|https://www.textileworld.com/textile-world/knitting-apparel/2026/11/kontoor-brands-completes-the-sale-of-the-lee-business-to-authentic-brands-group/|2026-12-22
-Fila|Misto Holdings|Ana şirket|Eski adı FILA Holdings (2025'te değişti)|https://fashionunited.com/news/business/fila-holdings-changes-name-to-misto-holdings/2025040265250|2026-12-22
-Vans|VF Corporation|Ana şirket|Marka VF Corp bünyesinde|https://fortune.com/2026/10/20/nike-turnaround-converse-chuck-taylor-sales-elliott-hill/|2026-12-22
-Denizen|Levi Strauss & Co.|Ana şirket|Marka faaliyeti Mart 2025'te büyük ölçüde sonlandırıldı|https://www.sec.gov/Archives/edgar/data/94845/000009484526000008/lvis-20251130.htm|2026-12-22
-Only|BESTSELLER|Ana şirket|Aile şirketi, Danimarka|https://fashionunited.com/companies/bestseller-de|2026-12-22
+marka|sirket|iliski_turu|aciklama|kaynak|kontrol_tarihi|onay|onaylayan|onay_zamani|ekleyen|geri_notu
+Nike|NIKE, Inc.|Ana şirket|Marka doğrudan şirkete ait|https://s1.q4cdn.com/806093406/files/doc_financials/2026/ar/Nike-Inc-2026-10K.pdf|2026-12-22|onayli|çağrı|2026-12-23T00:42:47|Proje ekibi|
+Adidas|adidas AG|Ana şirket|Marka doğrudan şirkete ait|https://www.apparelsearch.com/names/a/adidas/adidas_group.htm|2026-12-22|onayli|çağrı|2026-12-23T00:42:48|Proje ekibi|
+Puma|PUMA SE|Ana şirket|Bağımsız yönetilen halka açık şirket|https://fashionunited.com/news/business/anta-sports-completes-puma-acquisition-and-becomes-largest-shareholder/2026100775077|2026-12-22|onayli|çağrı|2026-12-23T00:42:48|Proje ekibi|
+Puma|Anta Sports|Büyük ortak|%29,06 pay sahibi, ana şirket değil|https://fashionunited.com/news/business/anta-sports-completes-puma-acquisition-and-becomes-largest-shareholder/2026100775077|2026-12-22|onayli|çağrı|2026-12-23T00:42:49|Proje ekibi|
+Reebok|Authentic Brands Group|Ana şirket|adidas'tan devir 1 Mart 2022'de tamamlandı|https://www.textileworld.com/textile-world/knitting-apparel/2022/03/authentic-brands-group-finalizes-the-acquisition-of-reebok/|2026-12-22|onayli|çağrı|2026-12-23T00:42:49|Proje ekibi|
+Lee|Authentic Brands Group|Ana şirket|Kontoor Brands'ten devir 3 Kasım 2026'da duyuruldu|https://www.textileworld.com/textile-world/knitting-apparel/2026/11/kontoor-brands-completes-the-sale-of-the-lee-business-to-authentic-brands-group/|2026-12-22|onayli|çağrı|2026-12-23T00:42:49|Proje ekibi|
+Wrangler|Kontoor Brands|Ana şirket|Lee satıldıktan sonra da Kontoor'da kaldı|https://www.textileworld.com/textile-world/knitting-apparel/2026/11/kontoor-brands-completes-the-sale-of-the-lee-business-to-authentic-brands-group/|2026-12-22|onayli|çağrı|2026-12-23T00:42:49|Proje ekibi|
+Fila|Misto Holdings|Ana şirket|Eski adı FILA Holdings (2025'te değişti)|https://fashionunited.com/news/business/fila-holdings-changes-name-to-misto-holdings/2025040265250|2026-12-22|onayli|çağrı|2026-12-23T00:42:49|Proje ekibi|
+Vans|VF Corporation|Ana şirket|Marka VF Corp bünyesinde|https://fortune.com/2026/10/20/nike-turnaround-converse-chuck-taylor-sales-elliott-hill/|2026-12-22|onayli|çağrı|2026-12-23T00:42:50|Proje ekibi|
+Denizen|Levi Strauss & Co.|Ana şirket|Marka faaliyeti Mart 2025'te büyük ölçüde sonlandırıldı|https://www.sec.gov/Archives/edgar/data/94845/000009484526000008/lvis-20251130.htm|2026-12-22|onayli|çağrı|2026-12-23T00:42:50|Proje ekibi|
+Only|BESTSELLER|Ana şirket|Aile şirketi, Danimarka|https://fashionunited.com/companies/bestseller-de|2026-12-22|onayli|çağrı|2026-12-23T00:42:50|Proje ekibi|

@@ -2,62 +2,99 @@
 
 Ayakkabı, tişört ve pantolonlar için iki şey yapan bir web uygulaması:
 
-1. Ürünün markasının boykot kampanyalarındaki durumunu ve hangi şirkete ait olduğunu **kaynağıyla birlikte** gösterir.
+1. Ürünün markasının hangi şirkete ait olduğunu (ana şirket, üretici, iş ortağı, büyük ortak) ve boykot kampanyalarındaki durumunu **kaynağıyla ve kontrol tarihiyle** gösterir.
 2. Başka markalardan **benzer ürünler (muadiller)** önerir ve her öneri için bir benzerlik yüzdesi verir.
 
-Kampanya ve şirket bilgileri önce taslak olarak girilir. Bir yönetici kaynağı kontrol edip onaylamadan ziyaretçiye gösterilmez.
+Kampanya ve şirket bilgileri önce taslak olarak girilir. Bir yönetici kaynağı kontrol edip onaylamadan ziyaretçiye "doğrulandı" olarak gösterilmez. Soru-cevap bölümü yapay zekâ kullanmaz; cevaplar yalnızca veritabanındaki onaylı kayıtlardan üretilir.
+
+## Teknolojiler
+
+| Katman | Teknoloji |
+|---|---|
+| Arayüz | React 19 + Vite, grafikler için Recharts |
+| Arka uç | Python 3.12, FastAPI |
+| Veritabanı | MySQL 8.4 |
+| Veri işleme | pandas, scikit-learn (TF-IDF + kosinüs benzerliği) |
+| Çalıştırma | Docker Compose (üç kapsayıcı: db, backend, frontend) |
 
 ## Kurulum ve çalıştırma
 
-**Gerekenler:** Python 3.11 veya üstü ([python.org/downloads](https://www.python.org/downloads/)) ve ilk açılışta internet bağlantısı.
+**Gereken tek program:** [Docker Desktop](https://www.docker.com/products/docker-desktop). Kurduktan sonra uygulamayı açın ve hazır olmasını bekleyin. Python, Node.js veya MySQL kurmanız gerekmez.
 
 1. Bu sayfada **Code → Download ZIP** ile projeyi indirip bir klasöre açın (ya da `git clone` ile indirin).
-2. Uygulamayı başlatın:
+2. Sistemi başlatın:
    - **Windows:** `baslat_windows.bat` dosyasına çift tıklayın.
-     Python'u kurarken **"Add python.exe to PATH"** kutusunu işaretlemiş olmanız gerekir.
    - **Mac:** Terminal'i açın, `bash ` yazın (sonunda bir boşlukla), `baslat_mac.sh` dosyasını Terminal penceresine sürükleyip Enter'a basın.
-3. Tarayıcı kendiliğinden açılır. Açılmazsa [http://localhost:8501](http://localhost:8501) adresine gidin.
+   - **Elle:** Proje klasöründe `docker compose up --build -d`
+3. Tarayıcı kendiliğinden açılır. Açılmazsa [http://localhost:8642](http://localhost:8642) adresine gidin.
 
-İlk açılışta gerekli paketler kurulduğu için birkaç dakika sürebilir. Sonraki açılışlar hızlıdır. Terminal bir e-posta adresi sorarsa boş bırakıp Enter'a basın.
+İlk açılışta Docker gerekli dosyaları indirdiği için 3-5 dakika sürebilir. Sonraki açılışlar hızlıdır. Veritabanı ilk açılışta `veri/` klasöründeki CSV dosyalarından otomatik kurulur.
 
-**Elle kurmak isterseniz:**
+**Durdurmak:** `durdur_mac.sh` / `durdur_windows.bat` ya da `docker compose down`. Veritabanı silinmez.
 
-```bash
-python3 -m venv ortam
-ortam/bin/python -m pip install -r requirements.txt      # Windows: ortam\Scripts\python ...
-ortam/bin/python -m streamlit run app.py
-```
+**Sıfırdan kurmak:** `docker compose down -v` ve ardından yeniden başlatın. Veritabanı CSV dosyalarından yeniden oluşturulur.
 
-## Kullanım
+**8642 numaralı kapı doluysa** başka bir kapı seçebilirsiniz: `SITE_PORTU=9000 docker compose up --build -d` → http://localhost:9000
+
+## Demo hesapları
+
+Sağ üstteki **Ekip girişi** ile giriş yapılır. Ziyaretçiler giriş yapmadan arama, ürün detayı, muadil, karşılaştırma, soru-cevap ve istatistik sayfalarını kullanabilir.
+
+| Kullanıcı adı | Parola | Rol | Görebildiği ek sayfalar |
+|---|---|---|---|
+| `yonetici` | `yonetici123` | Yönetici | Veri girişi, Yönetim (onay / geri gönder / reddet), Öneri kalitesi |
+| `veri` | `veri123` | Veri girişi sorumlusu | Veri girişi, Öneri kalitesi |
+| `kullanici` | `kullanici123` | Normal kullanıcı | Yok (yetki testleri için) |
+
+## Sayfalar
 
 | Sayfa | Ne yapar |
 |---|---|
 | **Ana sayfa** | Sitenin ne işe yaradığını anlatır; arama kutusu buradadır. |
-| **Muadil bul** | Ürünü arayın, listeden tıklayın: durumu, şirket bilgisi, kaynaklar ve 5 benzer ürün. |
+| **Ürün ara** | Ad, marka, renk veya türe göre arama; kategori, marka ve değerlendirme durumuna göre süzme. |
+| **Ürün detayı** | Şirket bağlantıları (4 tür), boykot kayıtları, kaynaklar ve "Muadilleri göster". |
+| **Markalar** | Bütün markaların durumu tek tabloda. |
 | **Karşılaştır** | İki ürünü yan yana gösterir. |
-| **Soru sor** | "Lee hangi şirkete ait?" gibi soruları yalnızca kayıtlardan cevaplar. |
-| **İstatistik** | Ürün ve markaların dağılımı. |
-
-Ekip sayfaları (Veri girişi, Öneri kalitesi, Yönetim), sol kenar çubuğundaki **Ekip girişi** bölümünden rol seçilince menüde görünür. Demo sürümünde şifreli giriş yoktur.
+| **Soru sor** | "Lee hangi şirkete ait?" gibi soruları yalnızca onaylı kayıtlardan cevaplar. |
+| **İstatistik** | Değerlendirme durumu, tür ve markaya göre grafikler. |
+| **Veri girişi** | Ürün, şirket ilişkisi, değerlendirme ve CSV ile toplu ürün ekleme; geri gönderilen kayıtları düzeltme. |
+| **Yönetim** | Bekleyen kayıtları kaynağıyla inceleme, onaylama, geri gönderme, reddetme; işlem geçmişi. |
+| **Öneri kalitesi** | Muadil önerilerini uygun / uygun değil diye işaretleme ve Precision@5 hesabı. |
 
 ## Testler
 
+Test belgesindeki senaryolar (TC-01 … TC-25) ayrı bir test veritabanında (`muadil_test`) çalışır, gerçek veriye dokunmaz.
+
 ```bash
-ortam/bin/python -m pytest -v        # Windows: ortam\Scripts\python -m pytest -v
+bash testleri_calistir_mac.sh          # Windows: testleri_calistir_windows.bat
+# ya da: docker compose --profile test run --rm --build test
+```
+
+## Sitede yapılan değişiklikleri kaydetmek
+
+Sitede yapılan onaylar, eklenen kayıtlar ve işaretlemeler MySQL veritabanında tutulur. Bunları `veri/` klasöründeki CSV dosyalarına yazmak için (örneğin GitHub'a göndermeden önce):
+
+```bash
+bash verileri_kaydet_mac.sh            # Windows: verileri_kaydet_windows.bat
 ```
 
 ## Dosyalar
 
-| Dosya | İçerik |
+| Dosya / klasör | İçerik |
 |---|---|
-| `cekirdek.py` | Temizleme, veritabanı, arama, muadil bulma, soru-cevap |
-| `app.py` | Giriş noktası ve menü |
-| `app_pages/` | Her sayfanın ekranı |
-| `ortak.py` | Sayfaların ortak kullandığı durum rozetleri ve açıklamaları |
-| `muadil.db` | SQLite veritabanı. Silinirse ilk açılışta `veri/` klasöründeki CSV'lerden yeniden kurulur (bu durumda onaylar ve etiketler de silinir). |
-| `veri/` | Ham ürünler, marka-şirket kayıtları ve kampanya kayıtları (kaynaklarıyla) |
-| `testler/test_proje.py` | Otomatik testler |
+| `docker-compose.yml` | Üç kapsayıcının tanımı |
+| `backend/app/veritabani.py` | MySQL bağlantısı ve tablo tanımları |
+| `backend/app/temizleme.py` | Ham verinin temizlenmesi, CSV kontrolü |
+| `backend/app/servis.py` | Arama, durum hesabı, muadil bulma, soru-cevap, onay akışı |
+| `backend/app/main.py` | API uç noktaları |
+| `backend/app/guvenlik.py` | Parola özeti ve oturum anahtarı |
+| `backend/app/kurulum.py` | İlk açılışta veritabanını CSV'lerden kurar |
+| `backend/app/disa_aktar.py` | Veritabanındaki kayıtları CSV'lere yazar |
+| `backend/tests/` | Test senaryoları |
+| `frontend/src/` | React arayüzü (sayfalar `sayfalar/` klasöründe) |
+| `veri/` | Ham ürünler, marka-şirket kayıtları, kampanya kayıtları ve etiketler |
+| `db/init.sql` | Test veritabanını oluşturur |
 
 ## Veri kaynağı
 
-Fashion Product Images (Kaggle, P. Aggarwal), Hugging Face'teki `nreimers/fashion-dataset` kopyasının ilk 500 satırından ayakkabı, tişört ve pantolonlar. Ürünler 2010'ların kataloğundandır; bugün satışta olmayabilir.
+Ürünler, Kaggle'daki *Fashion Product Images* veri setinin (P. Aggarwal; Hugging Face `nreimers/fashion-dataset` kopyası) bir bölümünden alınmıştır. Ürünler 2010'ların bir kataloğuna aittir; bugün satışta olmayabilir. Marka-şirket ve kampanya kayıtları, her biri kaynak bağlantısı ve kontrol tarihiyle elle girilmiştir.

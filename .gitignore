@@ -1,4 +1,4 @@
-# Kurulu kütüphaneler: başlatma dosyası bunları requirements.txt'ten yeniden kurar
+# Eski Python sanal ortamı (artık kullanılmıyor)
 ortam/
 venv/
 .venv/
@@ -8,8 +8,11 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
+# Arayüz paketleri ve derleme çıktısı (Docker kendisi kurar)
+frontend/node_modules/
+frontend/dist/
+
 # Araçların kendiliğinden oluşturduğu klasörler
-.claude/
 .agents/
 
 # İşletim sistemi dosyaları

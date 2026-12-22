@@ -1,17 +1,29 @@
 #!/bin/bash
+# Ürün Muadil Sistemi'ni Docker ile başlatır ve tarayıcıda açar.
 cd "$(dirname "$0")" || exit 1
+ADRES="http://localhost:${SITE_PORTU:-8642}"
 
-# Python 3.11 veya üstü gerekir (macOS'teki hazır python3 çoğu zaman 3.9'dur).
-PY=""
-for aday in python3.13 python3.12 python3.11 python3; do
-  if command -v "$aday" >/dev/null && "$aday" -c 'import sys; sys.exit(sys.version_info < (3, 11))'; then
-    PY="$aday"; break
+if ! command -v docker >/dev/null; then
+  echo "Docker bulunamadı. Docker Desktop'ı kurun: https://www.docker.com/products/docker-desktop"
+  exit 1
+fi
+if ! docker info >/dev/null 2>&1; then
+  echo "Docker çalışmıyor. Docker Desktop uygulamasını açın, simgesi hazır olunca bu dosyayı tekrar çalıştırın."
+  exit 1
+fi
+
+echo "Sistem başlatılıyor. İlk açılışta indirme ve kurulum 3-5 dakika sürebilir..."
+docker compose up --build -d || exit 1
+
+echo "Site hazırlanıyor..."
+for i in $(seq 1 90); do
+  if curl -fs "$ADRES/api/ozet" >/dev/null 2>&1; then
+    echo "Hazır: $ADRES"
+    open "$ADRES"
+    echo "Kapatmak için: bash durdur_mac.sh"
+    exit 0
   fi
+  sleep 2
 done
-[ -n "$PY" ] || { echo "Python 3.11 veya üstü bulunamadı. python.org/downloads adresinden kurun."; exit 1; }
-
-[ -x ortam/bin/python ] || "$PY" -m venv ortam || exit 1
-echo "Gerekli paketler kuruluyor (ilk açılışta birkaç dakika sürebilir)..."
-ortam/bin/python -m pip install -q --upgrade pip
-ortam/bin/python -m pip install -q -r requirements.txt || exit 1
-ortam/bin/python -m streamlit run app.py "$@"
+echo "Site 3 dakikada açılmadı. Ayrıntı için: docker compose logs backend"
+exit 1
