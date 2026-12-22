@@ -1,0 +1,33 @@
+ÜRÜN MUADİL SİSTEMİ - KURULUM
+
+Gerekli: Python 3.11 veya üstü (python.org/downloads) ve ilk açılışta internet.
+
+Mac:      Terminal'i açın, "bash " yazın (sonunda boşlukla), baslat_mac.sh dosyasını
+          pencereye sürükleyip Enter'a basın.
+Windows:  baslat_windows.bat dosyasına çift tıklayın.
+
+İlk açılış birkaç dakika sürebilir. Tarayıcı açılmazsa http://localhost:8501 adresine gidin.
+Terminal bir e-posta sorarsa boş bırakıp Enter'a basın.
+
+Testler:
+  Mac:      ortam/bin/python -m pytest -v
+  Windows:  ortam\Scripts\python -m pytest -v
+  (Terminalde proje klasörünün içindeyken)
+
+Sıfırdan başlamak: muadil.db dosyasını silip uygulamayı yeniden açın.
+Dikkat: Bu, onaylarınızı ve etiketlerinizi de siler.
+
+DOSYALAR
+  cekirdek.py                 temizleme, veritabanı, arama, muadil bulma, soru-cevap
+  app.py                      giriş noktası ve menü
+  app_pages/                  her sayfanın ekranı (ana sayfa, muadil bul, ...)
+  ortak.py                    sayfaların ortak kullandığı durum rozetleri ve açıklamaları
+  veri/ham_urunler.csv        ham ürünler
+  veri/sirket_iliskileri.csv  marka-şirket kayıtları ve kaynakları
+  veri/boykot_kayitlari.csv   kampanya kayıtları ve kaynakları
+  testler/test_proje.py       otomatik testler
+
+VERİ KAYNAĞI
+  Fashion Product Images (Kaggle, P. Aggarwal), Hugging Face'teki nreimers/fashion-dataset
+  kopyasının ilk 500 satırından ayakkabı, tişört ve pantolonlar. Lisansı Kaggle sayfasından
+  kontrol edin. Ürünler 2010'ların kataloğundandır; bugün satışta olmayabilir.

@@ -1,0 +1,4 @@
+# Mac/Linux betikleri LF, Windows betiği CRLF satır sonuyla kalsın
+*.sh  text eol=lf
+*.bat text eol=crlf
+*.db  binary

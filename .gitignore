@@ -1,0 +1,20 @@
+# Kurulu kütüphaneler: başlatma dosyası bunları requirements.txt'ten yeniden kurar
+ortam/
+venv/
+.venv/
+
+# Python'un ürettiği geçici dosyalar
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Araçların kendiliğinden oluşturduğu klasörler
+.claude/
+.agents/
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+
+# Ekip içi hazırlık notu (repoya gönderilmez)
+ANLATIM.txt
